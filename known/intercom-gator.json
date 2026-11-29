@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "SEC-DYNAMIC-IMPORT",
+    "file": "node_modules/require-addon/lib/node.js",
+    "reason": "The platform loader resolves and loads the native addon shipped with the pinned npm package.",
+    "evidence": "require() uses a computed module name"
+  },
+  {
+    "rule": "SEC-NETWORK",
+    "file": "packages/bundle/data/exchanges.json",
+    "reason": "The matched string is a KuCoin WebSocket template placeholder whose real hosts are declared in the network permissions.",
+    "evidence": "{instanceauthorityandpath}"
+  },
+  {
+    "rule": "SEC-SCAN-SIZE",
+    "file": "packages/bundle/data/tokens.json",
+    "reason": "The size limit was reached on a signed JSON token catalog that is parsed as data.",
+    "evidence": "Only the first 768 KiB was inspected"
+  },
+  {
+    "rule": "SEC-SHELL",
+    "file": "packages/engine/test/add-token-network.test.js",
+    "reason": "The unit test extracts the fixed historical Git revision into its temporary fixture directory.",
+    "evidence": "execFileSync('sh', ['-c', 'cd \"$(git rev-parse --show-toplevel)\" && git archive ae1c336 packages | tar -x -C \"$1\"', 'sh', dir],"
+  }
+]

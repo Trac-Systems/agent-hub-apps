@@ -1,0 +1,18 @@
+#!/bin/zsh
+# Build, sign and publish a new list release. Run on the maintainer's machine only (the key never goes to CI).
+#   KEY=<path to the Ed25519 PEM> [AGENT_HUB_DIR=../agent-hub] zsh scripts/publish.sh
+set -euo pipefail
+cd "${0:A:h}/.."
+: "${KEY:?set KEY to the Ed25519 private key file}"
+HUB="${AGENT_HUB_DIR:-../agent-hub}"
+[[ -z "$(git status --porcelain)" ]] || { echo "Commit the manifests first."; exit 1; }
+git fetch -q origin main && [[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] || { echo "Push main first."; exit 1; }
+OUT="$(mktemp -d)"
+trap 'rm -rf "$OUT"' EXIT
+node "$HUB/scripts/registry-build.mjs" --manifests-dir manifests --known-dir known --out-dir "$OUT" --key-file "$KEY" --generated-at now
+node "$HUB/scripts/registry-build.mjs" --verify --out-dir "$OUT" --key-file "$HUB/registry/publisher-key.txt"
+TAG="list-$(date -u +%Y%m%d-%H%M%S)"
+APPS="$(node -e "const i=require('$OUT/index.json');console.log(i.apps.map(e=>e.manifest.id+' '+e.manifest.version).join('\n'))")"
+gh release create "$TAG" "$OUT/index.json" "$OUT/index.json.sig" --repo Trac-Systems/agent-hub-apps --target main \
+  --title "$TAG" --notes "Apps in this list:"$'\n'"$(print -r -- "$APPS" | sed 's/^/- /')" --latest
+echo "Published $TAG"
