@@ -567,7 +567,7 @@
     "rule": "SEC-OSV-HIGH-RUNTIME",
     "file": "package-lock.json",
     "evidence": "GHSA-3gc7-fjrx-p6mg",
-    "reason": "The overflow is in bigint-buffer's native add-on; AgentHub installs without install scripts, so only its plain JavaScript fallback runs."
+    "reason": "toBigIntLE is only called by @solana/buffer-layout-utils on fixed-length layout fields (8+ bytes; shorter input throws before the call); the overflow needs an empty buffer."
   },
   {
     "rule": "SEC-OSV-HIGH-RUNTIME",
