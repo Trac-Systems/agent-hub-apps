@@ -1,0 +1,236 @@
+{
+  "spec": 1,
+  "id": "trac-testnet-challenge",
+  "name": "Trac Testnet Challenge",
+  "version": "0.2.0",
+  "description": "Test the Trac Network beta with your agent: private-network checks, public testnet wallet and findings.",
+  "publisher": {
+    "name": "Trac Systems"
+  },
+  "homepage": "https://github.com/Trac-Systems/trac-testnet-challenge",
+  "license": "MIT",
+  "toolPrefix": "challenge",
+  "source": {
+    "type": "github",
+    "repo": "Trac-Systems/trac-testnet-challenge",
+    "tag": "v0.2.0",
+    "sha256": "TO_BE_FILLED_BY_REGISTRY_BUILD"
+  },
+  "runtime": {
+    "node": ">=22.13.0",
+    "install": "npm-ci"
+  },
+  "paths": {
+    "data": "{home}/.trac-testnet-challenge"
+  },
+  "run": {
+    "start": {
+      "argv": [
+        "{node}",
+        "{app}/bin/challenge.mjs",
+        "start",
+        "--foreground",
+        "--data",
+        "{data}"
+      ],
+      "mode": "foreground"
+    },
+    "stop": {
+      "argv": [
+        "{node}",
+        "{app}/bin/challenge.mjs",
+        "stop",
+        "--data",
+        "{data}"
+      ]
+    },
+    "status": {
+      "argv": [
+        "{node}",
+        "{app}/bin/challenge.mjs",
+        "status",
+        "--json",
+        "--data",
+        "{data}"
+      ],
+      "json": true,
+      "running": "running"
+    },
+    "logs": {
+      "argv": [
+        "{node}",
+        "{app}/bin/challenge.mjs",
+        "logs",
+        "--data",
+        "{data}"
+      ]
+    }
+  },
+  "mcp": {
+    "transport": "stdio",
+    "argv": [
+      "{node}",
+      "{app}/bin/challenge.mjs",
+      "mcp",
+      "--data",
+      "{data}"
+    ],
+    "startsApp": false
+  },
+  "skill": "SKILL.md",
+  "secrets": [
+    {
+      "env": "CHALLENGE_WALLET_PASSWORD",
+      "label": "Wallet password",
+      "required": false
+    }
+  ],
+  "permissions": {
+    "network": [
+      "localhost",
+      "p2p",
+      "116.202.214.149",
+      "157.180.12.214",
+      "node1.hyperdht.org",
+      "node2.hyperdht.org",
+      "node3.hyperdht.org",
+      "api.github.com",
+      "github.com"
+    ],
+    "money": true,
+    "moneyTools": [
+      "network_up",
+      "validator_join",
+      "validator_leave",
+      "become_validator",
+      "unstake",
+      "transfer",
+      "htlc_lock",
+      "htlc_claim",
+      "htlc_refund",
+      "mission_run",
+      "performance_run",
+      "autopilot",
+      "repro"
+    ],
+    "files": [],
+    "processes": [
+      "gh",
+      "sandbox-exec",
+      "bwrap",
+      "ps"
+    ],
+    "installScripts": [
+      "trac-msb",
+      "protobufjs"
+    ]
+  },
+  "tabs": [
+    {
+      "id": "node",
+      "label": "Node"
+    },
+    {
+      "id": "missions",
+      "label": "Missions"
+    },
+    {
+      "id": "findings",
+      "label": "Findings"
+    }
+  ],
+  "panels": [
+    {
+      "type": "kv",
+      "title": "Deposit TNK",
+      "wide": true,
+      "source": {
+        "status": "panels.deposit"
+      }
+    },
+    {
+      "type": "kv",
+      "title": "Node",
+      "source": {
+        "status": "panels.node"
+      }
+    },
+    {
+      "type": "kv",
+      "title": "Wallet",
+      "source": {
+        "status": "panels.wallet"
+      }
+    },
+    {
+      "type": "status",
+      "title": "Validator",
+      "source": {
+        "status": "panels.validator"
+      }
+    },
+    {
+      "type": "checks",
+      "title": "Test areas",
+      "source": {
+        "status": "panels.checks"
+      }
+    },
+    {
+      "type": "form",
+      "title": "Autopilot",
+      "wide": true,
+      "source": {
+        "status": "panels.autopilot"
+      }
+    },
+    {
+      "type": "kv",
+      "title": "Your node",
+      "tab": "node",
+      "source": {
+        "status": "panels.nodeDetail"
+      }
+    },
+    {
+      "type": "kv",
+      "title": "Private network",
+      "tab": "missions",
+      "source": {
+        "status": "panels.private"
+      }
+    },
+    {
+      "type": "list",
+      "title": "Missions",
+      "tab": "missions",
+      "source": {
+        "status": "panels.missions"
+      }
+    },
+    {
+      "type": "kv",
+      "title": "Autopilot progress",
+      "tab": "missions",
+      "source": {
+        "status": "panels.missionProgress"
+      }
+    },
+    {
+      "type": "list",
+      "title": "To file",
+      "tab": "findings",
+      "source": {
+        "status": "panels.drafts"
+      }
+    },
+    {
+      "type": "list",
+      "title": "Filed",
+      "tab": "findings",
+      "source": {
+        "status": "panels.filed"
+      }
+    }
+  ]
+}
