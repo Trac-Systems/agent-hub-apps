@@ -1,0 +1,56 @@
+[
+  {
+    "rule": "SEC-DYNAMIC-IMPORT",
+    "file": "node_modules/require-addon/lib/node.js",
+    "reason": "The platform loader resolves and loads the native addon shipped with the pinned npm package.",
+    "evidence": "require() uses a computed module name"
+  },
+  {
+    "rule": "SEC-BINARY",
+    "file": "vendor/sqlite-fts5/darwin-arm64/fts5.dylib",
+    "reason": "SQLite FTS5 module built from the vendored public-domain vendor/sqlite-fts5/source/fts5.c by scripts/build-fts5.mjs; packages/store/src/fts5.js loads it from this fixed path only when Node lacks built-in FTS5.",
+    "evidence": "Native executable or module"
+  },
+  {
+    "rule": "SEC-BINARY",
+    "file": "vendor/sqlite-fts5/darwin-x64/fts5.dylib",
+    "reason": "SQLite FTS5 module built from the vendored public-domain vendor/sqlite-fts5/source/fts5.c by scripts/build-fts5.mjs; packages/store/src/fts5.js loads it from this fixed path only when Node lacks built-in FTS5.",
+    "evidence": "Native executable or module"
+  },
+  {
+    "rule": "SEC-BINARY",
+    "file": "vendor/sqlite-fts5/linux-arm64/fts5.so",
+    "reason": "SQLite FTS5 module built from the vendored public-domain vendor/sqlite-fts5/source/fts5.c by scripts/build-fts5.mjs; packages/store/src/fts5.js loads it from this fixed path only when Node lacks built-in FTS5.",
+    "evidence": "Native executable or module"
+  },
+  {
+    "rule": "SEC-BINARY",
+    "file": "vendor/sqlite-fts5/linux-arm64-musl/fts5.so",
+    "reason": "SQLite FTS5 module built from the vendored public-domain vendor/sqlite-fts5/source/fts5.c by scripts/build-fts5.mjs; packages/store/src/fts5.js loads it from this fixed path only when Node lacks built-in FTS5.",
+    "evidence": "Native executable or module"
+  },
+  {
+    "rule": "SEC-BINARY",
+    "file": "vendor/sqlite-fts5/linux-x64/fts5.so",
+    "reason": "SQLite FTS5 module built from the vendored public-domain vendor/sqlite-fts5/source/fts5.c by scripts/build-fts5.mjs; packages/store/src/fts5.js loads it from this fixed path only when Node lacks built-in FTS5.",
+    "evidence": "Native executable or module"
+  },
+  {
+    "rule": "SEC-BINARY",
+    "file": "vendor/sqlite-fts5/linux-x64-musl/fts5.so",
+    "reason": "SQLite FTS5 module built from the vendored public-domain vendor/sqlite-fts5/source/fts5.c by scripts/build-fts5.mjs; packages/store/src/fts5.js loads it from this fixed path only when Node lacks built-in FTS5.",
+    "evidence": "Native executable or module"
+  },
+  {
+    "rule": "SEC-BINARY",
+    "file": "vendor/sqlite-fts5/win32-arm64/fts5.dll",
+    "reason": "SQLite FTS5 module built from the vendored public-domain vendor/sqlite-fts5/source/fts5.c by scripts/build-fts5.mjs; packages/store/src/fts5.js loads it from this fixed path only when Node lacks built-in FTS5.",
+    "evidence": "Native executable or module"
+  },
+  {
+    "rule": "SEC-BINARY",
+    "file": "vendor/sqlite-fts5/win32-x64/fts5.dll",
+    "reason": "SQLite FTS5 module built from the vendored public-domain vendor/sqlite-fts5/source/fts5.c by scripts/build-fts5.mjs; packages/store/src/fts5.js loads it from this fixed path only when Node lacks built-in FTS5.",
+    "evidence": "Native executable or module"
+  }
+]
