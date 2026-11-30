@@ -2,7 +2,7 @@
   "spec": 1,
   "id": "intercom-gator",
   "name": "Gator",
-  "version": "0.1.28",
+  "version": "0.1.29",
   "description": "Your own market-data node: prices with trust evidence, pools, new tokens, risk flags and a signed feed.",
   "toolPrefix": "gator",
   "publisher": {
@@ -13,7 +13,7 @@
   "source": {
     "type": "github",
     "repo": "Trac-Systems/intercom-gator",
-    "tag": "v0.1.28",
+    "tag": "v0.1.29",
     "sha256": "TO_BE_FILLED_BY_REGISTRY_BUILD"
   },
   "runtime": {
@@ -24,6 +24,36 @@
     "data": "{home}/.intercom-gator"
   },
   "skill": "SKILL.md",
+  "keys": [
+    {
+      "id": "signing",
+      "label": "Gator identity (signs your posts and reports)",
+      "kind": "network-identity",
+      "files": ["{data}/keys/peer.json"],
+      "public": {
+        "argv": ["{node}", "{app}/bin/gator.js", "key", "info", "--data", "{data}", "--key", "signing", "--json"],
+        "json": true
+      },
+      "check": {
+        "argv": ["{node}", "{app}/bin/gator.js", "key", "info", "--data", "{data}", "--key", "signing", "--file", "{keyFile}", "--json"],
+        "json": true
+      }
+    },
+    {
+      "id": "swarm",
+      "label": "Network connection key",
+      "kind": "network-identity",
+      "files": ["{data}/keys/swarm.json"],
+      "public": {
+        "argv": ["{node}", "{app}/bin/gator.js", "key", "info", "--data", "{data}", "--key", "swarm", "--json"],
+        "json": true
+      },
+      "check": {
+        "argv": ["{node}", "{app}/bin/gator.js", "key", "info", "--data", "{data}", "--key", "swarm", "--file", "{keyFile}", "--json"],
+        "json": true
+      }
+    }
+  ],
   "run": {
     "start": {
       "argv": [
@@ -220,6 +250,7 @@
     "keepPrevious": true,
     "whenIdle": false
   },
+  "compatibility": { "agentHub": ">=0.2.0" },
   "compat": {
     "hub": ">=0.1 <1",
     "peers": "Nodes of 0.1.x share prices and the feed; the signed coin list never changes in a release."
