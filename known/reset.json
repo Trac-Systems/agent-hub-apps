@@ -1,0 +1,32 @@
+[
+  {
+    "rule": "SEC-DYNAMIC-IMPORT",
+    "file": "node_modules/require-addon/lib/node.js",
+    "reason": "The platform loader resolves and loads the native addon shipped with the pinned npm package (sodium-native, used by trac-wallet).",
+    "evidence": "require() uses a computed module name"
+  },
+  {
+    "rule": "SEC-NETWORK",
+    "file": "lib/agent.mjs",
+    "reason": "lib/agent.mjs is the optional built-in agent of the standalone signer (reset-signer agent); AgentHub never runs it. It talks to the model service the user picks.",
+    "evidence": "api.openmayhem.ai"
+  },
+  {
+    "rule": "SEC-NETWORK",
+    "file": "lib/agent.mjs",
+    "reason": "lib/agent.mjs is the optional built-in agent of the standalone signer (reset-signer agent); AgentHub never runs it. It talks to the model service the user picks.",
+    "evidence": "api.openai.com"
+  },
+  {
+    "rule": "SEC-NETWORK",
+    "file": "lib/agent.mjs",
+    "reason": "lib/agent.mjs is the optional built-in agent of the standalone signer (reset-signer agent); AgentHub never runs it. It talks to the model service the user picks.",
+    "evidence": "api.anthropic.com"
+  },
+  {
+    "rule": "SEC-NETWORK",
+    "file": "lib/agent.mjs",
+    "reason": "lib/agent.mjs is the optional built-in agent of the standalone signer (reset-signer agent); AgentHub never runs it. It talks to the model service the user picks.",
+    "evidence": "openrouter.ai"
+  }
+]
