@@ -11,6 +11,8 @@ OUT="$(mktemp -d)"
 trap 'rm -rf "$OUT"' EXIT
 node "$HUB/scripts/registry-build.mjs" --manifests-dir manifests --known-dir known --out-dir "$OUT" --key-file "$KEY" --generated-at now
 node "$HUB/scripts/registry-build.mjs" --verify --out-dir "$OUT" --key-file "$HUB/registry/publisher-key.txt"
+# Every released AgentHub must still read this list (see scripts/hub-compat.mjs; ACCEPT_UNREADABLE for known stranded versions).
+node scripts/hub-compat.mjs "$HUB" "$OUT/index.json"
 TAG="list-$(date -u +%Y%m%d-%H%M%S)"
 APPS="$(node -e "const i=require('$OUT/index.json');console.log(i.apps.map(e=>e.manifest.id+' '+e.manifest.version).join('\n'))")"
 gh release create "$TAG" "$OUT/index.json" "$OUT/index.json.sig" --repo Trac-Systems/agent-hub-apps --target main \
