@@ -1,0 +1,8 @@
+{
+  "id": "gib-job",
+  "version": "0.8.1",
+  "source": { "type": "github", "repo": "BTCaveman/gib-job", "tag": "v0.8.1" },
+  "archiveSha256": "4ce009142144e87a4484a584d0863df5ed011b08988fb7523314373759163c7a",
+  "manifestSha256": "eb3d0a6b701514fd50641e55dd5a17468da7188d0711493fd39ae33c8607cf35",
+  "reviewedAt": "2026-12-05T05:23:55Z"
+}
