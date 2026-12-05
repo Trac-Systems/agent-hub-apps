@@ -1,0 +1,8 @@
+{
+  "id": "agent-credit",
+  "version": "0.6.1",
+  "source": { "type": "github", "repo": "BTCaveman/agent-credit", "tag": "v0.6.1" },
+  "archiveSha256": "62e9f22c0b0ef08a7b23086b0e16ec634696171dd56af7da6f29cb71f121da5b",
+  "manifestSha256": "089a6ba5045f1bc2bdfdf2c5839199a737175996ea29658e675638fdecd223fb",
+  "reviewedAt": "2026-12-05T04:07:14Z"
+}
