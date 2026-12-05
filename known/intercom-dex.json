@@ -284,7 +284,7 @@
   {
     "rule": "SEC-DYNAMIC-IMPORT",
     "file": "peer/node_modules/pear-runtime/node_modules/bare-module/index.js",
-    "reason": "The Bare runtime uses computed specifiers to resolve the peer\u2019s installed modules.",
+    "reason": "The Bare runtime uses computed specifiers to resolve the peer’s installed modules.",
     "evidence": "require() uses a computed module name"
   },
   {
@@ -568,17 +568,5 @@
     "file": "package-lock.json",
     "evidence": "GHSA-3gc7-fjrx-p6mg",
     "reason": "toBigIntLE is only called by @solana/buffer-layout-utils on fixed-length layout fields (8+ bytes; shorter input throws before the call); the overflow needs an empty buffer."
-  },
-  {
-    "rule": "SEC-OSV-HIGH-RUNTIME",
-    "file": "package-lock.json",
-    "evidence": "GHSA-w5hq-g745-h8pq",
-    "reason": "Affects uuid v3/v5/v6 only when a caller passes an output buffer; the DEX and its packages call only v1, v4 and v7 without a buffer."
-  },
-  {
-    "rule": "SEC-OSV-HIGH-RUNTIME",
-    "file": "peer/package-lock.json",
-    "evidence": "GHSA-w5hq-g745-h8pq",
-    "reason": "Affects uuid v3/v5/v6 only when a caller passes an output buffer; the peer and its packages call only v4 and v7 without a buffer."
   }
 ]
