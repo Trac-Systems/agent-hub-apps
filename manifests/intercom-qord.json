@@ -14,7 +14,7 @@
     "type": "github",
     "repo": "Trac-Systems/intercom-qord",
     "tag": "v0.1.0",
-    "sha256": "8a7622a88291918b91d42dd1f2b00dc19ee3ac83ebe1e815c32d6f01422aa20a"
+    "sha256": "TO_BE_FILLED_BY_REGISTRY_BUILD"
   },
   "runtime": {
     "node": ">=22.13",
