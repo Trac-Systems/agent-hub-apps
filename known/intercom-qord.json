@@ -1,0 +1,13 @@
+[
+  {
+    "rule": "SEC-DYNAMIC-IMPORT",
+    "file": "node_modules/require-addon/lib/node.js",
+    "reason": "The platform loader resolves and loads the native addon shipped with the pinned npm package (Hyperswarm/UDX dependency).",
+    "evidence": "require() uses a computed module name"
+  },
+  {
+    "rule": "SEC-BINARY",
+    "file": "packages/vault-core/src/grind.wasm",
+    "reason": "WebAssembly SIMD search for the vault spend (no imports, no I/O), built reproducibly from packages/vault-core/wasm-src (Rust, no_std) by scripts/build-wasm.sh; packages/vault-core/src/grind.js loads it from this fixed path and falls back to plain JS."
+  }
+]
