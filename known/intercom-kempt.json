@@ -18,5 +18,10 @@
     "rule": "SEC-DOWNLOAD-EXEC",
     "file": "test/scanners.test.js",
     "reason": "Test fixture text only: the tests write invented config files containing \"curl ... | sh\" into a temporary folder to check that Kempt detects them. The tests never run these commands, and the test folder is not part of the running app."
+  },
+  {
+    "rule": "SEC-DOWNLOAD-EXEC",
+    "file": "test/agent-coverage.test.js",
+    "reason": "Test fixture text only: the test writes an invented Hermes agent config with a \"curl ... | sh\" start hook into a temporary folder to check that Kempt flags it. The command is never run, and the test folder is not part of the running app."
   }
 ]
