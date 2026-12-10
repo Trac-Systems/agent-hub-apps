@@ -1,0 +1,17 @@
+[
+  {
+    "rule": "SEC-DOWNLOAD-EXEC",
+    "file": "src/scan/startup.js",
+    "reason": "Detection pattern, not execution: Kempt searches startup entries for commands that download and run code (curl ... | sh, iex). Nothing is downloaded or run."
+  },
+  {
+    "rule": "SEC-DOWNLOAD-EXEC",
+    "file": "src/scan/agents.js",
+    "reason": "Detection pattern, not execution: Kempt flags agent hooks that download and run code (curl ... | sh). The hook is only read, never run."
+  },
+  {
+    "rule": "SEC-DYNAMIC-IMPORT",
+    "file": "src/scan/index.js",
+    "reason": "Loads its own scanner modules by name from the fixed list SCANNERS in the same file (./vitals.js, ./garbage.js, ... ./wallets.js), all shipped in src/scan/. No downloaded or user-provided module names."
+  }
+]
