@@ -13,5 +13,10 @@
     "rule": "SEC-DYNAMIC-IMPORT",
     "file": "src/scan/index.js",
     "reason": "Loads its own scanner modules by name from the fixed list SCANNERS in the same file (./vitals.js, ./garbage.js, ... ./wallets.js), all shipped in src/scan/. No downloaded or user-provided module names."
+  },
+  {
+    "rule": "SEC-DOWNLOAD-EXEC",
+    "file": "test/scanners.test.js",
+    "reason": "Test fixture text only: the tests write invented config files containing \"curl ... | sh\" into a temporary folder to check that Kempt detects them. The tests never run these commands, and the test folder is not part of the running app."
   }
 ]
