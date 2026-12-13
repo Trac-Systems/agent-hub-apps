@@ -1,0 +1,8 @@
+{
+  "id": "validator-rank",
+  "version": "0.4.1",
+  "source": { "type": "github", "repo": "btcthc/validator-rank", "tag": "v0.4.1" },
+  "archiveSha256": "308d377989f32566174d662393dfcacad54a59ce4f854b9efd75ff885df84376",
+  "manifestSha256": "a126d114b90cd7386c8aa5873aec521747dfec710bf021989a7e1c874c3df5ac",
+  "reviewedAt": "2026-12-13T20:43:08Z"
+}
