@@ -1,0 +1,12 @@
+{
+  "id": "tracvpn",
+  "version": "0.7.0",
+  "source": {
+    "type": "github",
+    "repo": "BTCaveman/tracvpn",
+    "tag": "v0.7.0"
+  },
+  "archiveSha256": "783e3c806c12a6eeb6e273e5901f34a54c521045f2767075262483ac23196e5e",
+  "manifestSha256": "803879b7aa4e8a32a3534b9365dc2b17a6cc801a10d3bfdba36710616f40faa1",
+  "reviewedAt": "2026-12-17T21:14:20Z"
+}
