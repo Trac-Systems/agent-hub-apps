@@ -247,6 +247,9 @@
     "keepPrevious": true,
     "whenIdle": true
   },
+  "compatibility": {
+    "agentHub": ">=0.2.52"
+  },
   "compat": {
     "hub": ">=0.1 <1",
     "peers": "0.1.x traders trade with each other; signer quorum must accept the version."
