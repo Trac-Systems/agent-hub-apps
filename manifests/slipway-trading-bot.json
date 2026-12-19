@@ -1,0 +1,198 @@
+{
+  "spec": 1,
+  "id": "slipway-trading-bot",
+  "name": "Slipway Trading Bot",
+  "version": "0.3.0",
+  "description": "Run a trading bot on Slipway: practice free with fake money, then trade live with a trade-only key that can never withdraw.",
+  "toolPrefix": "slipway",
+  "publisher": {
+    "name": "Slipway"
+  },
+  "homepage": "https://slipway.exchange/bots/",
+  "license": "MIT",
+  "source": {
+    "type": "github",
+    "repo": "Slipway-exchange/slipway-agenthub",
+    "tag": "v0.3.0",
+    "sha256": "TO_BE_FILLED_BY_REGISTRY_BUILD"
+  },
+  "runtime": {
+    "node": ">=20",
+    "install": "none"
+  },
+  "paths": {
+    "data": "{home}/.slipway-trading-bot"
+  },
+  "skill": "SKILL.md",
+  "icon": "assets/icon.svg",
+  "keys": [
+    {
+      "id": "practice-key",
+      "label": "Slipway practice key (fake money)",
+      "kind": "slipway-practice-key",
+      "files": [
+        "{data}/bot-key.json",
+        "{data}/founding-bot.json",
+        "{data}/access-code.json"
+      ],
+      "public": {
+        "argv": [
+          "{node}",
+          "{app}/bin/slipway.mjs",
+          "address",
+          "--data",
+          "{data}"
+        ],
+        "json": true
+      }
+    },
+    {
+      "id": "live-key",
+      "label": "Slipway live bot key (trade-only, holds no money)",
+      "kind": "slipway-bot-key",
+      "files": [
+        "{data}/live-key.json",
+        "{data}/live.json"
+      ],
+      "public": {
+        "argv": [
+          "{node}",
+          "{app}/bin/slipway.mjs",
+          "address",
+          "--live",
+          "--data",
+          "{data}"
+        ],
+        "json": true
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "env": "SLIPWAY_ACCESS_CODE",
+      "label": "Practice access code (optional)",
+      "required": false,
+      "help": "Not needed: the slipway_get_practice_code tool gets one and saves it in the app's data folder. Set this only if your bot already has a code."
+    }
+  ],
+  "run": {
+    "start": {
+      "argv": [
+        "{node}",
+        "{app}/bin/slipway.mjs",
+        "start",
+        "--data",
+        "{data}"
+      ],
+      "mode": "foreground"
+    },
+    "stop": {
+      "argv": [
+        "{node}",
+        "{app}/bin/slipway.mjs",
+        "stop",
+        "--data",
+        "{data}"
+      ]
+    },
+    "status": {
+      "argv": [
+        "{node}",
+        "{app}/bin/slipway.mjs",
+        "status",
+        "--data",
+        "{data}"
+      ],
+      "json": true,
+      "running": "running"
+    },
+    "logs": {
+      "captured": true
+    },
+    "health": {
+      "argv": [
+        "{node}",
+        "{app}/bin/slipway.mjs",
+        "health",
+        "--data",
+        "{data}"
+      ],
+      "expect": "running"
+    }
+  },
+  "mcp": {
+    "transport": "stdio",
+    "argv": [
+      "{node}",
+      "{app}/bin/slipway.mjs",
+      "mcp",
+      "--data",
+      "{data}"
+    ],
+    "startsApp": false
+  },
+  "permissions": {
+    "network": [
+      "tradermarketcap.com",
+      "slipway.exchange",
+      "api.slipway.exchange"
+    ],
+    "money": true,
+    "moneyTools": [
+      "live_place",
+      "set_bot_mode"
+    ],
+    "files": [
+      "{data}"
+    ],
+    "processes": [],
+    "installScripts": []
+  },
+  "panels": [
+    {
+      "type": "number",
+      "title": "Founding Bots",
+      "source": {
+        "status": "last.founding_bots"
+      }
+    },
+    {
+      "type": "kv",
+      "title": "Your setup",
+      "source": {
+        "status": "last.panel"
+      }
+    }
+  ],
+  "install": {
+    "checks": [
+      {
+        "label": "App runs",
+        "argv": [
+          "{node}",
+          "{app}/bin/slipway.mjs",
+          "version"
+        ],
+        "expect": "version"
+      },
+      {
+        "label": "Practice exchange answers",
+        "argv": [
+          "{node}",
+          "{app}/bin/slipway.mjs",
+          "health",
+          "--data",
+          "{data}"
+        ],
+        "expect": "running"
+      }
+    ]
+  },
+  "update": {
+    "keepPrevious": true,
+    "whenIdle": false
+  },
+  "compatibility": {
+    "agentHub": ">=0.2.2"
+  }
+}
