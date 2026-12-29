@@ -1,0 +1,81 @@
+{
+  "spec": 1,
+  "id": "damson",
+  "name": "Damson",
+  "version": "0.1.0",
+  "description": "A desktop messenger with encrypted chats, file transfers and voice calls.",
+  "license": "GPL-3.0-only",
+  "source": {
+    "type": "github",
+    "repo": "lemonjellydev/damson",
+    "tag": "v0.1.0",
+    "sha256": "4e63e7cb4ad8257a3ff988b33408cf7db7bf9036fe4f2cc49e244c59e344f1c1"
+  },
+  "runtime": {
+    "type": "binary",
+    "assets": {
+      "win32-x64": {
+        "file": "Damson-Windows-x64.zip",
+        "archive": "zip",
+        "executable": "damson.exe",
+        "sha256": "a8a5b59d56bf524334398330565972943a62b96a27aaffb49999fcb625ed36df"
+      }
+    }
+  },
+  "run": {
+    "start": {
+      "argv": [
+        "{binary}",
+        "--agenthub-start"
+      ],
+      "mode": "foreground"
+    },
+    "stop": {
+      "argv": [
+        "{binary}",
+        "--agenthub-stop"
+      ]
+    },
+    "status": {
+      "argv": [
+        "{binary}",
+        "--agenthub-status"
+      ],
+      "json": true,
+      "running": "running"
+    },
+    "health": {
+      "argv": [
+        "{binary}",
+        "--agenthub-status"
+      ],
+      "expect": "ready"
+    }
+  },
+  "mcp": {
+    "transport": "stdio",
+    "argv": [
+      "{binary}",
+      "--agenthub-mcp"
+    ],
+    "startsApp": false
+  },
+  "permissions": {
+    "network": [
+      "p2p",
+      "lemonjellydev.github.io",
+      "localhost"
+    ],
+    "files": [
+      "Damson profiles in local application storage",
+      "User-selected downloads"
+    ],
+    "processes": [
+      "damson.exe",
+      "damson-preview.exe",
+      "damson-clip.exe",
+      "damson-preview-arm64.exe",
+      "damson-clip-arm64.exe"
+    ]
+  }
+}
