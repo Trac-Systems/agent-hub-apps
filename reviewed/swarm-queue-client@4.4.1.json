@@ -1,0 +1,12 @@
+{
+  "id": "swarm-queue-client",
+  "version": "4.4.1",
+  "source": {
+    "type": "github",
+    "repo": "mrlapes/swarm-queue-client",
+    "tag": "v4.4.1"
+  },
+  "archiveSha256": "517b9b0f0443e3027769cdb0c81a47fa85c4120c7b544b0039ee9d2d46708d58",
+  "manifestSha256": "7852f42a174f06169230ee27c53e1cfb53459fecc5f935e972836dc159ec6a08",
+  "reviewedAt": "2026-12-30T22:00:00Z"
+}
