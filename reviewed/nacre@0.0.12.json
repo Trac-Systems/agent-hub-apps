@@ -1,0 +1,12 @@
+{
+  "id": "nacre",
+  "version": "0.0.12",
+  "source": {
+    "type": "github",
+    "repo": "Trac-Systems/nacre",
+    "tag": "v0.0.12"
+  },
+  "archiveSha256": "52573b95782117675ef907901a344e45ebdaba70958777b6a4ddfccd61453b0e",
+  "manifestSha256": "b5a7bc499674f88cb79eb9f33663f01a4809b6babdea5495ae50048e0c4730aa",
+  "reviewedAt": "2026-12-30T11:47:13Z"
+}
