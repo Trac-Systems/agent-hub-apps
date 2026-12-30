@@ -1,0 +1,12 @@
+{
+  "id": "damson",
+  "version": "0.1.0",
+  "source": {
+    "type": "github",
+    "repo": "lemonjellydev/damson",
+    "tag": "v0.1.0"
+  },
+  "archiveSha256": "4e63e7cb4ad8257a3ff988b33408cf7db7bf9036fe4f2cc49e244c59e344f1c1",
+  "manifestSha256": "ff3df3acaab9b858c6e27e14fa0ca14d24f826f7ba60346b7de77b0b7dace099",
+  "reviewedAt": "2026-12-30T00:32:08Z"
+}
