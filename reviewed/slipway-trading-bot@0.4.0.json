@@ -1,0 +1,12 @@
+{
+  "id": "slipway-trading-bot",
+  "version": "0.4.0",
+  "source": {
+    "type": "github",
+    "repo": "Slipway-exchange/slipway-agenthub",
+    "tag": "v0.4.0"
+  },
+  "archiveSha256": "433b4ddff52b94d5973aaec61577cf5479fd0a82f116503bb2ded1e930254d23",
+  "manifestSha256": "2aab70fc7eb883b7509c51f9559efc7d5176c1c5183994e63eb2a115f32ea9f7",
+  "reviewedAt": "2026-12-31T00:00:00Z"
+}
